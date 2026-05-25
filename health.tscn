@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1rx52ul7ogcm"]
+
+[ext_resource type="Script" uid="uid://b0f2w3f5pkgfe" path="res://health.gd" id="1_bydfv"]
+[ext_resource type="Texture2D" uid="uid://dg32c8kw2mvqq" path="res://Assets/UI Icons/Cog.png" id="2_7e838"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m5lkp"]
+radius = 43.011627
+
+[node name="health" type="Area2D" unique_id=329332364]
+script = ExtResource("1_bydfv")
+
+[node name="Health_Sprite" type="Sprite2D" parent="." unique_id=646890683]
+position = Vector2(0, -7.6293945e-06)
+scale = Vector2(0.23333323, 0.2333333)
+texture = ExtResource("2_7e838")
+
+[node name="Health_Interaction_Hitbox" type="CollisionShape2D" parent="." unique_id=2145556870]
+shape = SubResource("CircleShape2D_m5lkp")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cvbquu6npyscm"]
+
+[ext_resource type="Script" uid="uid://8yxgwgntg0gx" path="res://checkpoint_flag.gd" id="1_h0qoe"]
+[ext_resource type="Texture2D" uid="uid://dfs360xj8aqmc" path="res://Assets/Level Assets/CheckPoint_Flag Ver1.png" id="2_6ci51"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0nq0"]
+size = Vector2(162, 177)
+
+[node name="checkpoint_flag" type="Area2D" unique_id=1257195877]
+script = ExtResource("1_h0qoe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=553675647]
+texture = ExtResource("2_6ci51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=606620339]
+position = Vector2(5, 0)
+shape = SubResource("RectangleShape2D_m0nq0")
+debug_color = Color(0.56024337, 0.56029683, 0, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_checkpoint_body_entered"]

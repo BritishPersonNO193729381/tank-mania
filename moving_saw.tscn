@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dndr8syuysa4x"]
+
+[ext_resource type="Script" uid="uid://d1mb343h7ye54" path="res://node_2d.gd" id="1_tydlw"]
+[ext_resource type="Texture2D" uid="uid://dovkrp6clo5gs" path="res://Assets/Enemy Assets/Saw.png" id="2_pd72s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_knmi1"]
+radius = 72.8011
+
+[node name="Moving_Saw" type="Area2D" unique_id=1621529191]
+script = ExtResource("1_tydlw")
+
+[node name="Saw_Sprite" type="Sprite2D" parent="." unique_id=498750977]
+texture = ExtResource("2_pd72s")
+
+[node name="Saw_Hitbox" type="CollisionShape2D" parent="." unique_id=2047788174]
+shape = SubResource("CircleShape2D_knmi1")

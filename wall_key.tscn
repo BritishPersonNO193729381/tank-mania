@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dtgnx2doq3ve"]
+
+[ext_resource type="Script" uid="uid://btjenty2yxkp6" path="res://Key.gd" id="1_cywe5"]
+[ext_resource type="Texture2D" uid="uid://c1rlt2acbf12n" path="res://Assets/Collectables/Key.png" id="2_42ncu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dtcjv"]
+size = Vector2(56, 108)
+
+[node name="wall_key" type="Area2D" unique_id=1373790199]
+collision_layer = 8
+script = ExtResource("1_cywe5")
+
+[node name="Keys_Hitbox" type="CollisionShape2D" parent="." unique_id=1833593305]
+shape = SubResource("RectangleShape2D_dtcjv")
+debug_color = Color(0.5194555, 0.5751736, 5.7756904e-07, 0.41960785)
+
+[node name="Key_Sprite" type="Sprite2D" parent="." unique_id=1554583491]
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.49722221, 0.43611112)
+texture = ExtResource("2_42ncu")
+
+[connection signal="body_entered" from="." to="." method="_on_key_body_entered"]

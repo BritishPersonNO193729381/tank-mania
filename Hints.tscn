@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cd8b1x11q1trx"]
+
+[sub_resource type="SystemFont" id="SystemFont_a2ojl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uxrua"]
+font = SubResource("SystemFont_a2ojl")
+font_size = 30
+shadow_size = 10
+shadow_color = Color(1, 1, 1, 0.2509804)
+
+[node name="Hint" type="Label" unique_id=585815250]
+offset_right = 112.0
+offset_bottom = 66.0
+text = "Julia"
+label_settings = SubResource("LabelSettings_uxrua")

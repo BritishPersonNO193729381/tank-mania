@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://sbapa4all2nl"]
+
+[ext_resource type="Script" uid="uid://sdu6h11nuysr" path="res://Player_Data/tank_projectile.gd" id="1_f0dbc"]
+[ext_resource type="Texture2D" uid="uid://bcto2hjc25quy" path="res://Assets/Player Assets/Tank Bullet.png" id="2_f0dbc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b1n7"]
+size = Vector2(19, 36)
+
+[node name="Tank_Projectile" type="Area2D" unique_id=1513840525 groups=["Bullet"]]
+collision_layer = 16
+collision_mask = 15
+input_pickable = false
+script = ExtResource("1_f0dbc")
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=1383875363]
+visibility_layer = 2
+rotation = 1.5707964
+scale = Vector2(0.028320313, 0.036132813)
+texture = ExtResource("2_f0dbc")
+
+[node name="Bullet Hitbox" type="CollisionShape2D" parent="." unique_id=620242768]
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_2b1n7")
+
+[connection signal="body_entered" from="." to="." method="_on_bullet_hit"]

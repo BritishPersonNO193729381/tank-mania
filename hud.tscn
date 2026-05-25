@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://tb4sm8wag2gt"]
+
+[ext_resource type="Script" uid="uid://ef4q22272gdc" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://dg32c8kw2mvqq" path="res://Assets/UI Icons/Cog.png" id="2_64ctp"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1339835056]
+script = ExtResource("1_37p78")
+
+[node name="UI" type="HBoxContainer" parent="." unique_id=1890218719]
+offset_right = 337.0
+offset_bottom = 86.0
+mouse_filter = 2
+
+[node name="Life_1" type="TextureRect" parent="UI" unique_id=1841603534]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_64ctp")
+expand_mode = 2
+
+[node name="Life_2" type="TextureRect" parent="UI" unique_id=1855326652]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_64ctp")
+expand_mode = 2
+
+[node name="Life_3" type="TextureRect" parent="UI" unique_id=403077058]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_64ctp")
+expand_mode = 2

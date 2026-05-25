@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dkg3emqyttgxe"]
+
+[ext_resource type="Script" uid="uid://cmvq0v5liqmwk" path="res://land_mine.gd" id="1_ndbk4"]
+[ext_resource type="Texture2D" uid="uid://x7cp6wyvp24b" path="res://Assets/Enemy Assets/Land_Mine.png" id="2_b8y14"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6nmw8"]
+radius = 175.00285
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ndbk4"]
+radius = 51.971146
+
+[node name="Land_Mine" type="Area2D" unique_id=1456419554 groups=["Enemies"]]
+collision_layer = 10
+collision_mask = 17
+script = ExtResource("1_ndbk4")
+
+[node name="Mine_Sprite" type="Sprite2D" parent="." unique_id=558343961]
+texture = ExtResource("2_b8y14")
+
+[node name="Explosion_Area" type="Area2D" parent="." unique_id=910549170]
+collision_layer = 10
+
+[node name="Hitbox_Radius" type="CollisionShape2D" parent="Explosion_Area" unique_id=2098312464]
+shape = SubResource("CircleShape2D_6nmw8")
+debug_color = Color(0, 0.64226884, 0.32583427, 0.41960785)
+
+[node name="Hitbox_Trigger" type="CollisionShape2D" parent="." unique_id=2008406807]
+shape = SubResource("CircleShape2D_ndbk4")
+debug_color = Color(0.9953708, 0, 0.2143299, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_bullet_trigger_mine"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

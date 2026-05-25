@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b1taq3bb3wdwh"]
+
+[ext_resource type="Texture2D" uid="uid://d0jh6kx7r5svq" path="res://Assets/Enemy Assets/Base_Tank_Enemy 2.0.png" id="1_dpkcn"]
+[ext_resource type="Script" uid="uid://b4jp8anl1544p" path="res://tank_char_body.gd" id="1_ulso3"]
+[ext_resource type="Texture2D" uid="uid://bncyytvndsbtg" path="res://Assets/Enemy Assets/Base_Turret_Enemy.png" id="2_tmyej"]
+[ext_resource type="Script" uid="uid://bs10cfyc61das" path="res://turret_pivot.gd" id="3_lsgd5"]
+[ext_resource type="Script" uid="uid://brp1byt32i8b8" path="res://tank_turret.gd" id="5_aep1r"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ulso3"]
+radius = 42.0
+height = 122.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aep1r"]
+radius = 756.0952
+
+[node name="enemy_tank" type="Node2D" unique_id=2043054188]
+
+[node name="TankCharBody" type="CharacterBody2D" parent="." unique_id=1154429017]
+script = ExtResource("1_ulso3")
+
+[node name="Tank_Body" type="Sprite2D" parent="TankCharBody" unique_id=478619397]
+scale = Vector2(3.046875, 3.5703125)
+texture = ExtResource("1_dpkcn")
+
+[node name="TurretPivot" type="Node2D" parent="TankCharBody/Tank_Body" unique_id=1060595053]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("3_lsgd5")
+
+[node name="Tank_Turret" type="Sprite2D" parent="TankCharBody/Tank_Body/TurretPivot" unique_id=1308113830]
+position = Vector2(1.1368684e-13, 4.7683716e-07)
+scale = Vector2(13.003489, 11.608617)
+texture = ExtResource("2_tmyej")
+offset = Vector2(0.00012207031, 9.1552734e-05)
+script = ExtResource("5_aep1r")
+
+[node name="Muzzle" type="Marker2D" parent="TankCharBody/Tank_Body/TurretPivot/Tank_Turret" unique_id=1392910244]
+show_behind_parent = true
+position = Vector2(-0.00010757315, -451.1945)
+scale = Vector2(0.88123924, 0.88123924)
+
+[node name="TankCollisionBody" type="CollisionShape2D" parent="TankCharBody" unique_id=128712471]
+shape = SubResource("CapsuleShape2D_ulso3")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="TankCharBody" unique_id=2032287413]
+debug_enabled = true
+debug_path_custom_color = Color(0.8495601, 1.9974261e-06, 3.85046e-07, 1)
+
+[node name="PlayerDetection" type="Area2D" parent="TankCharBody" unique_id=1974107264]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TankCharBody/PlayerDetection" unique_id=1560545842]
+shape = SubResource("CircleShape2D_aep1r")
+
+[connection signal="body_entered" from="TankCharBody/PlayerDetection" to="TankCharBody" method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="TankCharBody/PlayerDetection" to="TankCharBody" method="_on_player_detection_body_exited"]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ck4oktvip07n6"]
+
+[ext_resource type="Script" uid="uid://cy8mxj55f2d17" path="res://targeting_turret.gd" id="1_ssxyc"]
+[ext_resource type="PackedScene" uid="uid://sbapa4all2nl" path="res://Player_Data/tank_projectile.tscn" id="2_pt2ut"]
+[ext_resource type="Texture2D" uid="uid://d4amtqlg7okat" path="res://Assets/Enemy Assets/Turret Body.png" id="3_705jh"]
+[ext_resource type="Texture2D" uid="uid://bncyytvndsbtg" path="res://Assets/Enemy Assets/Base_Turret_Enemy.png" id="4_mgrr2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iaots"]
+radius = 49.010204
+
+[node name="targeting_turret" type="Node2D" unique_id=190985125 groups=["Enemies", "Resettable"]]
+script = ExtResource("1_ssxyc")
+bullet_scene = ExtResource("2_pt2ut")
+sprite_rotation_offset = 1.571
+bullet_rotation_offset = -1.571
+
+[node name="Turret_Body" type="Sprite2D" parent="." unique_id=388370119]
+texture = ExtResource("3_705jh")
+
+[node name="Turret_Head" type="Sprite2D" parent="." unique_id=483668777]
+scale = Vector2(4.1875, 3.8867188)
+texture = ExtResource("4_mgrr2")
+
+[node name="Muzzle" type="Marker2D" parent="Turret_Head" unique_id=612549301]
+position = Vector2(0, -25.98593)
+rotation = -1.5707964
+
+[node name="CheckWalls" type="RayCast2D" parent="Turret_Head" unique_id=578720138]
+scale = Vector2(0.23880598, 0.25728643)
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 5
+
+[node name="Turret_Hurtbox" type="Area2D" parent="." unique_id=1105571234]
+collision_layer = 10
+collision_mask = 16
+
+[node name="Turret_Hitbox" type="CollisionShape2D" parent="Turret_Hurtbox" unique_id=1921360534]
+shape = SubResource("CircleShape2D_iaots")
+debug_color = Color(0.74010575, 0.21970454, 1, 0.41960785)
+
+[connection signal="body_entered" from="Turret_Hurtbox" to="." method="_on_hurtbox_area_entered"]

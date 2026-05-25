@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://771emv7xy6kr"]
+
+[ext_resource type="Script" uid="uid://dkv834y01s1kj" path="res://unlockable_wall.gd" id="1_utypi"]
+[ext_resource type="Texture2D" uid="uid://bmwu6mf5bpf2" path="res://Assets/Level Assets/Wall Tile Map Unlockable Ver1.png" id="2_bxa7t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ob55s"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mysqu"]
+size = Vector2(124, 124)
+
+[node name="unlockable_wall" type="StaticBody2D" unique_id=278699386]
+collision_layer = 4
+collision_mask = 27
+script = ExtResource("1_utypi")
+
+[node name="Unlock_Wall_Sprite" type="Sprite2D" parent="." unique_id=1372858103]
+texture = ExtResource("2_bxa7t")
+
+[node name="Locked_Wall_Hitbox" type="CollisionShape2D" parent="." unique_id=1724320842]
+shape = SubResource("RectangleShape2D_ob55s")
+debug_color = Color(0.9622533, 7.70092e-07, 0.50844026, 0.41960785)
+
+[node name="Unlocking" type="Area2D" parent="." unique_id=594786449]
+
+[node name="Use_Key-Hitbox" type="CollisionShape2D" parent="Unlocking" unique_id=1487113333]
+shape = SubResource("RectangleShape2D_mysqu")
+debug_color = Color(0.5687118, 0.5569691, 1.92523e-07, 0.41960785)
+
+[connection signal="body_entered" from="Unlocking" to="." method="_on_unlocking_body_entered"]

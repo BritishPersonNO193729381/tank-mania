@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://baxe144mmnf8c"]
+
+[ext_resource type="Script" uid="uid://caak4et1o74is" path="res://Player_Data/player_tank.gd" id="1_jg2hi"]
+[ext_resource type="Texture2D" uid="uid://m1xq8tevo2to" path="res://Assets/Player Assets/Base_Tank 2.0.png" id="2_aht6s"]
+[ext_resource type="Script" uid="uid://tyv4puo2i52d" path="res://Player_Data/turret_pivot.gd" id="3_8c6ti"]
+[ext_resource type="Texture2D" uid="uid://dpwqu1l7js1di" path="res://Assets/Player Assets/Base_Turret.png" id="3_aht6s"]
+[ext_resource type="Script" uid="uid://1vgxsc70d0sx" path="res://Player_Data/tank_turret.gd" id="4_8c6ti"]
+[ext_resource type="PackedScene" uid="uid://sbapa4all2nl" path="res://Player_Data/tank_projectile.tscn" id="5_ip1aj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aht6s"]
+radius = 307.0
+height = 732.0
+
+[node name="Player_Tank" type="Node2D" unique_id=418214719]
+
+[node name="TankCharBody" type="CharacterBody2D" parent="." unique_id=265391554 groups=["Player"]]
+collision_mask = 14
+script = ExtResource("1_jg2hi")
+move_speed = 200.0
+rotation_speed = 3.0
+
+[node name="Tank_Visuals" type="Node2D" parent="TankCharBody" unique_id=90495167]
+
+[node name="Tank_Body" type="Sprite2D" parent="TankCharBody/Tank_Visuals" unique_id=463945136]
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.8515625, 0.8564453)
+texture = ExtResource("2_aht6s")
+
+[node name="TurretPivot" type="Node2D" parent="TankCharBody/Tank_Visuals" unique_id=165495652]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("3_8c6ti")
+sprite_rotation_offset = 1.571
+
+[node name="Tank_Turret" type="Sprite2D" parent="TankCharBody/Tank_Visuals/TurretPivot" unique_id=456774106]
+position = Vector2(0.00012207031, 0)
+scale = Vector2(10.119931, 12.014683)
+texture = ExtResource("3_aht6s")
+offset = Vector2(0.00012207031, 9.1552734e-05)
+script = ExtResource("4_8c6ti")
+projectile = ExtResource("5_ip1aj")
+fire_rate = 1.0
+
+[node name="Muzzle" type="Marker2D" parent="TankCharBody/Tank_Visuals/TurretPivot/Tank_Turret" unique_id=202313702]
+show_behind_parent = true
+position = Vector2(1.5514772e-12, -585.96155)
+rotation = -1.5707964
+scale = Vector2(0.88123924, 0.88123924)
+
+[node name="TankCollisionBody" type="CollisionShape2D" parent="TankCharBody" unique_id=1826839697]
+shape = SubResource("CapsuleShape2D_aht6s")
+debug_color = Color(0.74635655, 0.20871791, 0.99999994, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="TankCharBody" unique_id=1309802503]
+position_smoothing_enabled = true
